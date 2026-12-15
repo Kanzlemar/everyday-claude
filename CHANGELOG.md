@@ -3,6 +3,15 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release.
 
+## 0.12.3 (15 December 2026)
+
+- **us-tenant-letter**, fixing what the [before/after test](evals/runs/2026-12-15-before-after-ut1.md) and a realistic-user test found ([run log](evals/runs/2026-12-15-ut1-rerun-after-fix.md)):
+  - Texas: names the penalty for skipping the last month's rent against the deposit (presumed bad faith, three times the rent withheld plus the landlord's attorney's fees, Prop. Code § 92.108), and no longer lists § 92.108 among the landlord's penalties (that is § 92.109).
+  - Keep proof of returning the keys (the deadline often runs from that day).
+  - Before move-out: one letter only; the deposit demand is offered for later.
+  - The "act by" date now comes with the legal deadline said once in plain words.
+  - What to say when the tenant fears a "cleaning" charge, and how to send the letter without a printer or before they can pay for certified mail (except where the law requires certified mail or hand delivery, as for Florida's move-out notice).
+
 ## 0.12.2 (15 December 2026)
 
 - **us-tenant-letter:** the Illinois source link pointed to the wrong law (the Good Samaritan Food Donor Act); it now points to the Security Deposit Return Act (765 ILCS 710). The Illinois rules in the skill were re-checked and are unchanged. Found by the new weekly link check.
