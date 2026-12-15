@@ -26,7 +26,8 @@ jobs:
         with:
           # Some official sites refuse automated checks even when the page is
           # fine (FTC answers 403/404 to robots; ilga.gov, the Turkish
-          # ministry and the German Federal Court often drop the connection).
+          # ministry and its complaint portal (reachable only from Türkiye) and the
+          # German Federal Court often drop the connection).
           # These exclusions are deliberate: those sites are checked by hand
           # in a browser when a skill changes or is reviewed (last: 15 Dec 2026).
           # gesetze-im-internet.de times out for GitHub's runners even at low
@@ -37,7 +38,7 @@ jobs:
             --accept 200,202,203,206,403,429
             --exclude '^https://consumer\.ftc\.gov/'
             --exclude '^https://(www\.)?ilga\.gov/'
-            --exclude '^https://tuketici\.ticaret\.gov\.tr/'
+            --exclude '^https://(tuketici|tuketicisikayeti)\.ticaret\.gov\.tr/'
             --exclude '^https://www\.bundesgerichtshof\.de/'
             --exclude '^https://www\.gesetze-im-internet\.de/'
             --exclude-path _drafts --exclude-path evals/runs
