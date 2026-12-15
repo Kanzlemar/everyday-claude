@@ -29,8 +29,9 @@ jobs:
           # ministry and the German Federal Court often drop the connection).
           # These exclusions are deliberate: those sites are checked by hand
           # in a browser when a skill changes or is reviewed (last: 15 Dec 2026).
-          # gesetze-im-internet.de times out when
-          # hit with many requests at once, hence the low concurrency.
+          # gesetze-im-internet.de times out for GitHub's runners even at low
+          # concurrency (all 39 links answered 200 from a normal connection on
+          # 15 Dec 2026), so it is checked by hand too.
           args: >-
             --no-progress --max-retries 3 --timeout 45 --max-concurrency 4
             --accept 200,202,203,206,403,429
@@ -38,6 +39,7 @@ jobs:
             --exclude '^https://(www\.)?ilga\.gov/'
             --exclude '^https://tuketici\.ticaret\.gov\.tr/'
             --exclude '^https://www\.bundesgerichtshof\.de/'
+            --exclude '^https://www\.gesetze-im-internet\.de/'
             --exclude-path _drafts --exclude-path evals/runs
             './**/*.md'
           fail: false
