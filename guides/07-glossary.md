@@ -20,10 +20,13 @@ Common terms from the world of Claude and AI, in plain English. Alphabetical.
 | Plugin | A ready-made package | Adds skills, commands and tools to Claude Code |
 | Prompt | Your request | The message you write to Claude |
 | Pull request (PR) | A proposed change | Asking a repo's maintainers "can we add this change?" |
+| Rate Limit | Claude's working hours | How much work Claude is willing to do in a given time frame |
+| Release (Github) | A version of your task/tool | Everything that is needed for your project to function, bundled together |
 | Repo (repository) | A project folder | Where a project's files and history live on GitHub |
 | Skill | An instruction file | Tells Claude how to do one specific job |
 | Star | A like / bookmark | Shows you like or saved a repo on GitHub |
 | Subagent | A helper | A second Claude that the main one hands a task to |
+| System Prompt | Claude's personality | It defines how Claude thinks and answers before it starts working for you |
 | Token | A unit of text | How Claude measures text. Usage limits are counted in tokens |
 
 ---
