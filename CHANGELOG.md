@@ -3,6 +3,12 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release.
 
+## 0.12.2 (15 December 2026)
+
+- **us-tenant-letter:** the Illinois source link pointed to the wrong law (the Good Samaritan Food Donor Act); it now points to the Security Deposit Return Act (765 ILCS 710). The Illinois rules in the skill were re-checked and are unchanged. Found by the new weekly link check.
+- **An honest before/after test** in the README: the same Texas renter question to Claude with and without a skill, both answers unedited and graded by a separate agent ([run log](evals/runs/2026-12-15-before-after-ut1.md)). Plain Claude knew the law and gave more legal detail; the skill made the answer something you can act on today.
+- Weekly link check: official sites that block automated checks (FTC, ilga.gov, the Turkish trade ministry, the German Federal Court) are now checked by hand instead of raising false alarms.
+
 ## 0.12.1 (15 December 2026)
 
 - **Clear limits up front:** the README now says at the top that skills give information, not legal advice, and shows for each country skill whether a local expert has reviewed it (none yet).

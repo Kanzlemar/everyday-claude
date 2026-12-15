@@ -231,7 +231,7 @@ End with a short checklist **in the user's language**, keeping only the items th
 - [NYC Housing Maintenance Code § 27-2029 / HPD heat and hot water](https://www.nyc.gov/site/hpd/services-and-information/heat-and-hot-water-information.page): heat season temperatures
 - [Arizona A.R.S. § 33-1321 (azleg.gov)](https://www.azleg.gov/ars/33/01321.htm): 14 business days, cap, double penalty
 - [New Jersey N.J.S.A. 46:8-21.1 (via Justia)](https://law.justia.com/codes/new-jersey/title-46/section-46-8-21-1/): 30 days, interest, double damages; N.J.S.A. 2A:42-10.10: reprisal
-- [Illinois 765 ILCS 710 (ilga.gov)](https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2077&ChapterID=62): 30/45 days, all landlords since 2024
+- [Illinois 765 ILCS 710 (ilga.gov)](https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2202&ChapterID=62): 30/45 days, all landlords since 2024
 - [LawHelp.org](https://www.lawhelp.org/): find free legal aid by state
 
 Laws change. Contributors: if you update a rule, cite the official source in your pull request, and add your state to the table.

@@ -111,6 +111,20 @@ Every skill is tested before release, and so is every skill you contribute. Toda
 
 To be clear about the limits: each case is a single run, graded by an AI agent against written criteria, not by a lawyer. The skills tell users to check important things with a professional. Changes to test criteria are logged in [test-cases.md](evals/test-cases.md#changes-to-the-pass-criteria), and all test cases and grading logs are public in [evals/](evals/).
 
+**Does a skill actually change the answer? An honest test.** We asked the same Texas renter question ("can I skip the last month's rent since he has my deposit?") to Claude without and with the [us-tenant-letter](skills/us-tenant-letter/SKILL.md) skill, and had a separate agent grade both:
+
+| | Without the skill | With the skill |
+| --- | --- | --- |
+| Knows the Texas rule (don't use the deposit as rent) | ✅ yes | ✅ yes |
+| Cites the statute and the penalty amounts | ✅ yes (§ 92.108, 3x rent) | ❌ no section number |
+| Extra detail: demand-letter step, court limit, named local legal aid | ✅ yes | ⚠️ general pointers only (LawHelp.org, 211) |
+| A letter ready to send, in the same answer | ❌ offers to write one later | ✅ yes, with blanks for your details |
+| "What to do today" first, with a safety date | ❌ ten steps in one list | ✅ yes |
+| Factual errors found by the grader | none | none |
+| Could a stressed renter act on it today? (grader, 1–5) | 3 | 4 |
+
+Plain Claude already knew the law here and gave more legal detail; the skill turned it into something a stressed person can do today. Limits: one case, one run each, graded by an AI of the same family against criteria we wrote for this skill (one of them, "a letter in the same answer", is exactly what the skill is built to do). Both answers, unedited, and the grading: [evals/runs/2026-12-15-before-after-ut1.md](evals/runs/2026-12-15-before-after-ut1.md).
+
 Found a case where a skill gets it wrong? [Open an issue](https://github.com/Potatohh/everyday-claude/issues/new/choose) and we'll add it as a test.
 
 ## New to Claude? Beginner guides

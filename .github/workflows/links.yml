@@ -24,11 +24,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          # 403/429: some government sites refuse automated checks; those
-          # links are checked by hand when a skill is reviewed.
+          # Some official sites refuse automated checks even when the page is
+          # fine (FTC answers 403/404 to robots; ilga.gov, the Turkish
+          # ministry and the German Federal Court often drop the connection).
+          # These exclusions are deliberate: those sites are checked by hand
+          # in a browser when a skill changes or is reviewed (last: 15 Dec 2026).
+          # gesetze-im-internet.de times out when
+          # hit with many requests at once, hence the low concurrency.
           args: >-
-            --no-progress --max-retries 2 --timeout 30
-            --accept 200,203,206,403,429
+            --no-progress --max-retries 3 --timeout 45 --max-concurrency 4
+            --accept 200,202,203,206,403,429
+            --exclude '^https://consumer\.ftc\.gov/'
+            --exclude '^https://(www\.)?ilga\.gov/'
+            --exclude '^https://tuketici\.ticaret\.gov\.tr/'
+            --exclude '^https://www\.bundesgerichtshof\.de/'
             --exclude-path _drafts --exclude-path evals/runs
             './**/*.md'
           fail: false
