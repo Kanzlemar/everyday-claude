@@ -14,7 +14,7 @@ Common terms from the world of Claude and AI, in plain English. Alphabetical.
 | Effort | How hard Claude thinks | How much reasoning Claude does before answering |
 | Fork | Your own copy | A copy of someone else's repo in your account |
 | Hallucination | Made-up information | When an AI states something false with confidence |
-| Issue (Github) | A task tracker | The place that tracks "what needs work" and "who is fixing it" |
+| Issue (GitHub) | A task tracker | The place that tracks "what needs work" and "who is fixing it" |
 | MCP | Claude's plug | The standard for connecting Claude to other programs |
 | Model | The AI's brain | Versions with different strengths and speeds, like Opus, Sonnet and Haiku |
 | Plugin | A ready-made package | Adds skills, commands and tools to Claude Code |

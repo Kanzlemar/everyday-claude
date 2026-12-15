@@ -14,6 +14,7 @@ Claude ve yapay zekâ dünyasında sık geçen terimlerin sade Türkçe karşıl
 | Effort (çaba) | Düşünme derinliği | Claude'un cevap vermeden önce ne kadar düşüneceği |
 | Fork | Kopyalayıp sahiplenmek | Başkasının reposunu kendi hesabına kopyalamak |
 | Hallucination (halüsinasyon) | Uydurma | Yapay zekânın gerçek olmayan bir bilgiyi kendinden emin şekilde söylemesi |
+| Issue (GitHub) | Görev kaydı | Bir projede "neyin yapılması gerektiğini" ve "kimin ilgilendiğini" takip eden kayıt |
 | MCP | Claude'un fişi | Claude'u dış programlara bağlayan standart |
 | Model | Yapay zekânın beyni | Opus, Sonnet, Haiku gibi farklı güç ve hızdaki sürümler |
 | Plugin (eklenti) | Hazır paket | Claude Code'a skill, komut ve araç ekleyen paket |

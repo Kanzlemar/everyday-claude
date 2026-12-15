@@ -144,6 +144,7 @@
 
 - [@gardemia-desing](https://github.com/gardemia-desing): README のスペイン語訳
 - [@Ryuto-dev](https://github.com/Ryuto-dev): README の日本語訳
+- [@alinnagraj1](https://github.com/alinnagraj1): 用語集の「Issue」項目
 
 *最初のプルリクエストがマージされると、ここにあなたの名前が載ります。*
 

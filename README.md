@@ -142,6 +142,7 @@ Thank you to everyone who has improved this project:
 
 - [@gardemia-desing](https://github.com/gardemia-desing): Spanish translation of the README
 - [@Ryuto-dev](https://github.com/Ryuto-dev): Japanese translation of the README
+- [@alinnagraj1](https://github.com/alinnagraj1): "Issue" entry in the glossary
 
 *Your name goes here when your first pull request is merged.*
 
