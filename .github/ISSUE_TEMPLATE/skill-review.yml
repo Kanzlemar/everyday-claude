@@ -1,0 +1,43 @@
+name: Review a skill
+description: You work with these rules (lawyer, advocate, caseworker) or have been through it. Check one skill.
+title: "Review: [skill name], [country or state]"
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! The checklist and what you get: [REVIEWING.md](https://github.com/Potatohh/everyday-claude/blob/main/REVIEWING.md). You don't need to check everything: just say what you checked.
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill?
+      placeholder: "e.g. us-tenant-letter"
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Which country, state or part did you check?
+      placeholder: "e.g. California sections only"
+    validations:
+      required: true
+  - type: input
+    id: background
+    attributes:
+      label: Your background (optional, shown with your credit)
+      placeholder: "e.g. tenant attorney, legal aid caseworker, went through it myself"
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong or missing?
+      description: Deadlines, wrong office, dangerous advice, missing exceptions, outdated amounts. Please add a source for each fact.
+  - type: textarea
+    id: ok
+    attributes:
+      label: What did you check and find correct?
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: You may credit me by my GitHub name on the skill and in the README

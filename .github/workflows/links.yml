@@ -1,0 +1,41 @@
+name: Official source links
+
+# Once a week, check that the web links in the skills and guides still work
+# (official pages move). If some are broken, open an issue so we notice.
+# Kept separate from "Validate" so a slow government website never blocks
+# a contributor's pull request.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # 403/429: some government sites refuse automated checks; those
+          # links are checked by hand when a skill is reviewed.
+          args: >-
+            --no-progress --max-retries 2 --timeout 30
+            --accept 200,203,206,403,429
+            --exclude-path _drafts --exclude-path evals/runs
+            './**/*.md'
+          fail: false
+      - name: Open an issue if links are broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links found by the weekly check
+          content-filepath: ./lychee/out.md
+          labels: correction

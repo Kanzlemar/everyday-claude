@@ -230,3 +230,5 @@ arz ederim.
 - [7201 sayılı Tebligat Kanunu](https://www.mevzuat.gov.tr/MevzuatMetin/1.3.7201.pdf) — m.7/a (electronic service)
 
 Laws change. Contributors: if you update a deadline, cite the official text on mevzuat.gov.tr in your pull request.
+
+Skill written by @Potatohh, December 2026, from the official sources above. **Not yet reviewed by a lawyer in Türkiye.** Corrections are very welcome: open an issue or a pull request.

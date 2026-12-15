@@ -6,6 +6,8 @@
 
 🌐 **[Web sitesi (Türkçe)](https://potatohh.github.io/everyday-claude/tr/)** · 🗺️ [Ülke tablosu](../../README.md#countries)
 
+> **Bilgi verir, hukuki tavsiye değildir.** Skill'ler adımları anlamana ve dilekçeni ya da mektubunu hazırlamana yardım eder; avukatın ya da ücretsiz hukuk yardımının yerini tutmaz. Kanunlar ve tutarlar değişir: her skill'in sonunda resmî kaynakları var, sana uyan süreyi oradan kontrol et. Bu konuları iş olarak biliyorsan (avukat, hukuk öğrencisi, tüketici derneği) ya da süreci yaşadıysan: [bir skill'i incele](../../REVIEWING.md), adınla teşekkür edelim.
+
 Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u resmi işlerinde ve günlük işlerinde kullanmak isteyen herkes için.
 
 ## Türkiye için: dilekçe skill'i

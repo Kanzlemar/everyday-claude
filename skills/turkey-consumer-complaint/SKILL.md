@@ -202,3 +202,5 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 - [Tüketici Bilgi Sistemi (TÜBİS)](https://tuketicisikayeti.ticaret.gov.tr)
 
 Laws and the yearly limit change. Contributors: if you update a figure, cite the official source in your pull request.
+
+Skill written by @Potatohh, December 2026, from the official sources above. **Not yet reviewed by a lawyer in Türkiye.** Corrections are very welcome: open an issue or a pull request.

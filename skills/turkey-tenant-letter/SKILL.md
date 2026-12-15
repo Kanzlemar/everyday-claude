@@ -165,3 +165,5 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 - [6100 sayılı Hukuk Muhakemeleri Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6100.pdf): m.4 (tenancy disputes at the sulh hukuk mahkemesi)
 
 Laws change. Contributors: if you update a rule, cite the official source in your pull request.
+
+Skill written by @Potatohh, December 2026, from the official sources above. **Not yet reviewed by a lawyer in Türkiye.** Corrections are very welcome: open an issue or a pull request.

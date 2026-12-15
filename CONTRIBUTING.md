@@ -6,6 +6,7 @@ Thanks for wanting to help! **You don't need to know how to code.** Everything h
 
 | Contribution | Difficulty | Example |
 | --- | --- | --- |
+| ⭐ **Review a skill** | Medium (about 30 min) | You're a lawyer, advocate or caseworker, or have been through it: [REVIEWING.md](REVIEWING.md) |
 | ⭐ **Add your country** | Medium (45–90 min) | How a piece of paperwork is done where you live: [ADD-YOUR-COUNTRY.md](ADD-YOUR-COUNTRY.md) |
 | Fix a typo or unclear sentence | Very easy | Spotted a mistake in a guide? Fix it |
 | Add a glossary term | Easy | Add a row to [the glossary](guides/07-glossary.md) |
@@ -43,6 +44,8 @@ Translations live in `translations/<language-code>/` — see [Spanish](translati
 3. Add your language to the "Translations" line at the top of the main README.
 
 Translate the meaning, not word for word. Keep commands and file names unchanged.
+
+**What we check before merging a translation:** a native speaker could have written it; links, warnings and the "not legal advice" note are kept; nothing is added or left out. We may ask a second speaker or back-translate a few paragraphs to check. Raw machine translation (pasted from a translation tool or AI without a native speaker's careful edit) is closed after one round of feedback, because people rely on these pages for real paperwork.
 
 ## Adding a skill
 

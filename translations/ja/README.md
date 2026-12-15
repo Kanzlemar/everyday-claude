@@ -8,6 +8,8 @@
 
 🌐 **[ウェブサイト](https://potatohh.github.io/everyday-claude/)**（英語） · 🗺️ **[あなたの国を追加する](../../ADD-YOUR-COUNTRY.md)** · 🗳️ [次に対応する国に投票](https://github.com/Potatohh/everyday-claude/discussions/24) · [English](../../README.md) · [Türkçe](../tr/README.md) · [Español](../es/README.md)
 
+> **これは情報提供であり、法的助言ではありません。** スキルは手順の理解と書面の作成を手助けしますが、弁護士や無料の法律相談の代わりにはなりません。法律や金額は変わります。各スキルの最後に公式の情報源があるので、自分に当てはまる期限を必ず確認してください。これらの制度に詳しい方（弁護士、相談員など）や実際に手続きを経験した方は、[スキルのレビュー](../../REVIEWING.md)にご協力ください。お名前を掲載します。
+
 <p align="center"><img src="../../docs/img/demo.svg" width="760" alt="ユーザーが漏水する食洗機について支離滅裂なリクエストを入力すると、トルコの消費者苦情スキルを使った Claude が、正しい窓口、ユーザーの権利、次のステップを示し、何も捏造せずに通知文面を作成する様子。"></p>
 
 ---

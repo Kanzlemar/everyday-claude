@@ -6,6 +6,8 @@
 
 🌐 [Sitio web (en inglés)](https://potatohh.github.io/everyday-claude/) · 🗺️ [Tabla de países](../../README.md#countries) · ➕ [Añade tu país](../../ADD-YOUR-COUNTRY.md) · 🗳️ [Vota: ¿qué país sigue?](https://github.com/Potatohh/everyday-claude/discussions/24)
 
+> **Información, no asesoría legal.** Las skills te ayudan a entender los pasos y a escribir la carta; no sustituyen a un abogado ni a un servicio de asesoría gratuito. Las leyes y las cantidades cambian: cada skill enlaza sus fuentes oficiales, así que comprueba el plazo que se aplica a tu caso. ¿Trabajas con estas normas o has pasado por el trámite? [Revisa una skill](../../REVIEWING.md) y te damos el crédito con tu nombre.
+
 ## ¿Conoces el papeleo de tu país?
 
 España (*hoja de reclamaciones*), México (queja ante **Profeco**), Argentina, Colombia, Chile… Si has hecho un trámite y sabes cómo funciona, conviértelo en una skill para que la próxima persona lo haga bien a la primera. No necesitas saber de leyes: cuéntanos lo que sabes en 15 minutos y te ayudamos con las fuentes, o escribe la skill tú mismo en una hora. Sin programar. Nosotros la probamos antes de publicarla y tu nombre aparece en la [tabla de países](../../README.md#countries). Paso a paso (en inglés): [ADD-YOUR-COUNTRY.md](../../ADD-YOUR-COUNTRY.md). ¿Dudas? Pregunta en español en [Discussions](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a).
