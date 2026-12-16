@@ -20,7 +20,7 @@ Common terms from the world of Claude and AI, in plain English. Alphabetical.
 | Plugin | A ready-made package | Adds skills, commands and tools to Claude Code |
 | Prompt | Your request | The message you write to Claude |
 | Pull request (PR) | A proposed change | Asking a repo's maintainers "can we add this change?" |
-| Rate limit | 	A usage cap | The most messages or tokens you can use in a set time; when you hit it, you wait until it resets |
+| Rate limit | A usage cap | The most messages or tokens you can use in a set time; when you hit it, you wait until it resets |
 | Release (GitHub) | A published version | A numbered version of a project on GitHub (e.g. v0.12.3), often with files to download |
 | Repo (repository) | A project folder | Where a project's files and history live on GitHub |
 | Skill | An instruction file | Tells Claude how to do one specific job |

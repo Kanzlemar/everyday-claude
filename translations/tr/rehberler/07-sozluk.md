@@ -20,10 +20,13 @@ Claude ve yapay zekâ dünyasında sık geçen terimlerin sade Türkçe karşıl
 | Plugin (eklenti) | Hazır paket | Claude Code'a skill, komut ve araç ekleyen paket |
 | Prompt | İstek, talimat | Claude'a yazdığın mesaj |
 | Pull request (PR) | Değişiklik önerisi | Bir repoya "şu değişikliği ekleyelim mi?" diye öneri göndermek |
+| Rate limit (kullanım sınırı) | Kullanım tavanı | Belli bir sürede kullanabileceğin en fazla mesaj ya da token; dolunca sıfırlanmasını beklersin |
+| Release (sürüm) | Yayınlanmış sürüm | Bir projenin GitHub'daki numaralı sürümü (ör. v0.12.3), çoğu zaman indirilebilir dosyalarla |
 | Repo (repository) | Proje klasörü | GitHub'da bir projenin tüm dosyalarının ve geçmişinin durduğu yer |
 | Skill | Hazır talimat dosyası | Claude'a belirli bir işi nasıl yapacağını anlatan dosya |
 | Star (yıldız) | Beğeni / yer imi | GitHub'da bir repoyu beğendiğini veya kaydettiğini gösterir |
 | Subagent (yardımcı ajan) | Yardımcı | Ana Claude'un bir işi devrettiği ikinci bir Claude |
+| System prompt (sistem talimatı) | Arka plan talimatları | Claude'un senin mesajından önce aldığı ve nasıl cevap vereceğini belirleyen talimatlar |
 | Token | Metin birimi | Claude'un okuduğu ve yazdığı metnin ölçüsü. Kullanım limiti buna göre hesaplanır |
 
 ---
