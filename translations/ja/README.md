@@ -71,6 +71,16 @@
 
 あとは普通に頼むだけです。*「家主が敷金を返してくれない。手紙を書くのを手伝って」*と伝えれば、Claude が合うスキルを判断してそれに従ってくれます。
 
+## 他の AI ツールで使う
+
+スキルはオープンな [Agent Skills](https://agentskills.io) 形式のテキストファイルなので、Claude 以外の多くのツールでも同じファイルを読めます：OpenAI Codex、OpenCode、ZCode、Antigravity CLI、Gemini CLI、Qwen Code、GitHub Copilot、Cursor / Grok Buildなど。ほとんどのツールでは、スキルのフォルダをホームフォルダの共有フォルダ `.agents/skills` にコピーするだけです。
+
+- **私たちがテストしたツール（2026年12月16日）：** Antigravity CLI、OpenCode、GitHub Copilot CLI、Amp、Grok Build CLI、Kiro CLI、Cline CLI。いずれもスキルを見つけ、ほとんどの場合は自分で正しいものを選びました。回答がスキルにどこまで従ったかはツールによって異なります（詳細はテスト記録）。各チェックは1回ずつで、採点したのは独立した第三者ではなく、このプロジェクトの AI アシスタントです。OpenCode と Cline ではメールのスキルが一度自動で読み込まれませんでしたが、スキル名を指定すると読み込まれました。[テスト記録](../../evals/runs/2026-12-16-other-tools-compat.md)
+- **Codex（一部テスト済み）：** 17 個すべてのスキルを一覧表示しました。別途モデルで試したところ、正しいスキルを自分で開こうとしましたが、テスト環境でファイルの読み込みに失敗したため、自動での利用は未確認です。`$` でスキル名を指定すると、回答はスキルの内容に沿っていました。
+- **その他：** 公式ドキュメントでは同じ形式に対応していますが、**利用はまだ検証されていません**。
+
+インストール・更新・削除の手順（Windows、Mac、Linux。1つでも全部でも）：[ガイド](../../guides/11-use-with-other-ai-tools.md)（英語）。各ツールの状況と公式ドキュメント：[互換性の表](../../README.md#use-with-other-ai-tools)（英語）。これらのツールを使っている方は、スキルを試して[結果を報告](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml)してください（約10分、コード不要）。
+
 ## 実際の動き
 
 **あなたの入力：**
@@ -129,6 +139,7 @@
 | 8 | [これらのスキルを Claude アプリで使う](../../guides/08-skills-in-the-claude-app.md) | ZIP をダウンロードしてアップロード：Claude Code は不要 |
 | 9 | [プライバシー：共有してよいもの、いけないもの](../../guides/09-privacy.md) | 絶対に貼り付けてはいけないもの、プレースホルダー、押さえるべきプライバシー設定 |
 | 10 | [長い PDF や文書を要約する](../../guides/10-summarise-a-pdf.md) | ファイルをドラッグして、用意されたリクエストを貼り付けるだけ：無料プランで動作 |
+| 11 | [これらのスキルを他の AI ツールで使う](../../guides/11-use-with-other-ai-tools.md) | Codex、OpenCode、ZCode、Gemini、Copilot など：インストール・更新・削除（英語） |
 
 ## コントリビュート
 

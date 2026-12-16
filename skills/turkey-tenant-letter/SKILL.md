@@ -30,7 +30,7 @@ People who use this skill are often worried, short on time, reading on a phone, 
 | The user wants… | Route | Legal basis |
 | --- | --- | --- |
 | **The deposit back** after moving out | Written request → notarial notice (*ihtarname*) if needed → **mandatory mediation** → *sulh hukuk mahkemesi* | Türk Borçlar Kanunu (TBK) m.342; 6325 sayılı Arabuluculuk Kanunu (kira uyuşmazlıkları, 1 Eylül 2023'ten beri) |
-| **A repair** (boiler, leak, damp, broken windows) the landlord won't do | Written request with a reasonable deadline → notarial notice if needed → options in Step 4 | TBK m.301, m.306, m.307 |
+| **A repair** (boiler, leak, damp, broken windows) the landlord won't do | Written request with a reasonable deadline → notarial notice if needed → options in Step 4 | TBK m.301, m.305–308 |
 | Rent increase, eviction, the landlord wants them out, a commercial lease dispute | **Not this skill.** Explain briefly that these have strict rules and deadlines, and recommend a lawyer or the bar association's free legal aid (*adli yardım*) | — |
 
 Kira disputes that reach court go to the ***sulh hukuk mahkemesi***, and since **1 September 2023 mediation (arabuluculuk) is mandatory** before a case about the tenancy can be filed. Tell the user this early, so they don't expect to go straight to court.
@@ -44,7 +44,7 @@ Kira disputes that reach court go to the ***sulh hukuk mahkemesi***, and since *
 5. Has the landlord claimed any damage, unpaid rent or bills?
 6. The user's name and current address
 
-**Never invent** names, amounts, dates or addresses. Use bracketed placeholders, e.g. `[Ev Sahibinin Adı Soyadı]`. **Don't ask for the T.C. kimlik no in the chat:** leave `[T.C. Kimlik No]` for the user to fill in.
+**Never invent** names, amounts, dates or addresses. Use bracketed placeholders, e.g. `[Ev Sahibinin Adı Soyadı]`. **Don't ask for the T.C. kimlik no in the chat:** leave `[T.C. Kimlik No]` for the user to fill in. The same goes for the IBAN and phone number: don't ask for them, leave `[IBAN]` and `[Telefon]` for the user to fill in before sending.
 
 ## Step 3 — Deposit: explain the rules in plain words
 
@@ -58,7 +58,7 @@ Kira disputes that reach court go to the ***sulh hukuk mahkemesi***, and since *
 ## Step 4 — Repair: explain the rules in plain words
 
 - The landlord must hand over the home fit for use and **keep it that way** (TBK m.301). Major repairs (boiler, roof, plumbing, structural damp) are the landlord's job; small cleaning and maintenance are the tenant's (TBK m.317).
-- If the landlord is told and doesn't fix a significant defect within a **reasonable time**, the tenant may, depending on the case: have it fixed at the landlord's cost, ask for a rent reduction while the defect lasts, or ask for compensation (TBK m.306, m.307). For serious defects that make the home unusable, termination is possible.
+- If the landlord is told and doesn't fix a significant defect within a **reasonable time**, the tenant may, depending on the case: have it fixed at the landlord's cost, ask for a rent reduction while the defect lasts, or ask for compensation (TBK m.305–308). For serious defects that make the home unusable, termination is possible.
 - **Warn the user:** don't stop paying rent or deduct repair costs from the rent on their own. That can give the landlord grounds for eviction. Any deduction should be agreed in writing or decided through mediation or the court.
 
 ## Step 5 — Write the documents
@@ -89,7 +89,7 @@ For a repair, replace the middle paragraphs with: what's broken, since when, whe
 
 ### B. Notarial notice (ihtarname) text, if the written request fails
 
-A notice served through a notary (*noter*) is strong proof that the landlord was told. It costs a fee at the notary. The user brings the text below to any notary, or many notaries accept it online through e-Devlet/the notary's system.
+A notice served through a notary (*noter*) is strong proof that the landlord was told. It costs a fee at the notary. The user brings the text below to any notary (with their ID); some notaries also take requests online, so it's worth asking first.
 
 ```
 İHTARNAME
@@ -108,7 +108,8 @@ AÇIKLAMALAR   :
 
 SONUÇ         : Güvence bedeli olan [tutar] TL'nin işbu ihtarnamenin tebliğinden
 itibaren [7] gün içinde [IBAN: [IBAN]] hesabıma iadesini, aksi hâlde yasal yollara
-(arabuluculuk ve dava) başvuracağımı ihtaren bildiririm.
+(arabuluculuk ve dava) başvuracağımı ihtaren bildiririm. Her türlü yasal hakkım
+saklıdır.
 
                                                               İhtar Eden
                                                               [Ad SOYAD]
@@ -123,7 +124,10 @@ itibaren [7] gün içinde [IBAN: [IBAN]] hesabıma iadesini, aksi hâlde yasal y
 
 ## Step 6 — If the landlord still doesn't pay or fix
 
-1. **Mediation (arabuluculuk), mandatory:** the user applies to the mediation office (*arabuluculuk bürosu*) at the courthouse in the district where the home is, or through e-Devlet/UYAP where available. A mediator invites both sides. If they agree, the agreement is binding.
+1. **Mediation (arabuluculuk), mandatory before court** (6325 m.18/B):
+   - **Where:** the mediation office (*arabuluculuk bürosu*) of the courthouse (*adliye*) that serves the home's district, or through e-Devlet/UYAP where available. In big cities that courthouse is often in another district (in Istanbul, for example, Kadıköy is served by the İstanbul Anadolu Adliyesi in Kartal). Name a courthouse only if you're sure it serves that district, and tell the user to confirm which one serves their district (on the courthouse's website or by phone) before going.
+   - **How it works:** a mediator invites both sides. If they agree, the agreement is binding. **Go to the first meeting:** a side that skips it without a valid excuse can later be made to pay part of the court costs even if it wins (6325 m.18/A-11).
+   - **Cost, in plain words:** if there's no agreement, or the landlord doesn't take part, the state pays the mediator for the first two hours, and any time beyond that is split by both sides (6325 m.18/A-13). That fee counts as a court cost, so the side that later loses in court may have to pay it back. If they agree, both sides normally split the mediator's fee.
 2. **Court:** if mediation fails, the tenant can file a case at the ***sulh hukuk mahkemesi***, attaching the mediation's final record (*son tutanak*).
 3. For a deposit in a bank account and no notice from the landlord after 3 months, the bank route (Step 3) may solve it without any of this.
 
@@ -137,6 +141,9 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 - [ ] Ödeme ve teslim kanıtları (dekont, fotoğraf, mesajlar) hazır
 - [ ] Yazı, kanıt bırakan bir yolla gönderildi ve teslim belgesi saklandı
 - [ ] Bir sonraki adım (arabuluculuk) biliniyor
+- [ ] Bu bilgiler hukuki danışmanlık değildir; tutar büyükse ya da dava söz konusuysa avukata veya baronun ücretsiz adli yardım bürosuna danışın
+
+Always keep the last item (not legal advice).
 
 ## Worked example
 
@@ -148,7 +155,7 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 - Normal wear (paint fading, small marks) is not the tenant's cost; the landlord must show real damage beyond normal use (TBK m.334). Ask whether there are move-in and move-out photos.
 - Step 1: the written request (drafted), with a request to itemise any deduction. Step 2: notarial notice if no answer. Step 3: mediation is mandatory before court (*sulh hukuk mahkemesi*).
 - Warns: also check whether the 30.000 TL is more than three months' rent; any excess is invalid (TBK m.342/1).
-- Asks for: the landlord's name, the home's address, move-out and key-handover dates, the user's IBAN for the letter.
+- Asks for: the landlord's name, the home's address, move-out and key-handover dates; leaves `[IBAN]` and `[Telefon]` for the user to fill in.
 
 **Bad reply:** "Hemen dava açın." (Mediation is mandatory first.) Or a letter full of accusations with no dates, amount or handover proof.
 
@@ -160,8 +167,8 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 
 ## Sources
 
-- [6098 sayılı Türk Borçlar Kanunu, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6098.pdf): m.301 (landlord's duty to maintain), m.306–307 (defects, rent reduction), m.317 (tenant's small maintenance), m.334 (return of the home, normal wear), m.342 (deposit: three-month cap, bank account, three-month rule)
-- [6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6325.pdf): mandatory mediation for tenancy disputes, added by Law 7445, in force since 1 September 2023
+- [6098 sayılı Türk Borçlar Kanunu, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6098.pdf): m.301 (landlord's duty to maintain), m.305–308 (defects that appear later: repair, termination, rent reduction, compensation), m.317 (tenant's small maintenance), m.334 (return of the home, normal wear), m.342 (deposit: three-month cap, bank account, three-month rule)
+- [6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6325.pdf): mandatory mediation for tenancy disputes, added by Law 7445, in force since 1 September 2023 (m.18/B-1/a); m.18/A-11 (a side that skips the first meeting); m.18/A-13 (who pays the mediator when there's no agreement)
 - [6100 sayılı Hukuk Muhakemeleri Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6100.pdf): m.4 (tenancy disputes at the sulh hukuk mahkemesi)
 
 Laws change. Contributors: if you update a rule, cite the official source in your pull request.

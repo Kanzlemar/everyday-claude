@@ -20,6 +20,8 @@ Türkiye'ye özel üç skill var. Her biri doğru yolu, yasal süreleri ve nerey
 | **Tüketici şikâyeti** | Bozuk ürün, kötü hizmet: satıcıya yazı, Tüketici Hakem Heyeti başvurusu, yıllık parasal sınır, itiraz süresi | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) |
 | **Kiracı yazısı** | Depozitoyu geri almak ya da tamir yaptırmak: yazılı talep, ihtarname, banka ve 3 ay kuralı, zorunlu arabuluculuk | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) |
 
+Bu üç skill'i Türkiye'de henüz bir avukat incelemedi. Bir hata görürsen [bildir ya da incele](../../REVIEWING.md).
+
 **Almanya'da mı oturuyorsun?** 🇩🇪 Mektupları Almanca yazan, sana Türkçe açıklayan 4 skill:
 
 - [germany-tenant-letter](../../skills/germany-tenant-letter/SKILL.md): *Kaution* (depozito) iadesi ve tamir talebi. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip)
@@ -56,6 +58,7 @@ Almanya'da *Kündigung*, Hollanda'da belediye başvurusu, İngiltere'de council'
 - [Rehberler](#rehberler)
 - [Hazır skill'ler](#hazır-skilller)
 - [Skill'leri tek komutla kur](#skillleri-tek-komutla-kur)
+- [Başka yapay zekâ araçlarında kullan](#başka-yapay-zekâ-araçlarında-kullan)
 - [Bu projeyi neden yaptım](#bu-projeyi-neden-yaptım)
 - [Katkıda bulun](#katkıda-bulun)
 
@@ -76,6 +79,7 @@ Hepsine yeni misin? **[Buradan başla](rehberler/00-buradan-basla.md)** rehberiy
 | 8 | [Skill'leri Claude uygulamasında kullanmak](rehberler/08-skill-uygulamada.md) | ZIP'i indir, yükle: Claude Code gerekmez |
 | 9 | [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](rehberler/09-gizlilik.md) | Asla yapıştırılmayacaklar, yer tutucular, önemli gizlilik ayarları |
 | 10 | [Uzun bir PDF'i ya da belgeyi özetletmek](rehberler/10-pdf-ozetleme.md) | Dosyayı sürükle, hazır isteği yapıştır: ücretsiz planda çalışır |
+| 11 | [Skill'leri başka yapay zekâ araçlarında kullanmak](../../guides/11-use-with-other-ai-tools.md) (İngilizce) | Codex, OpenCode, ZCode, Gemini, Copilot…: kurma, güncelleme, kaldırma |
 
 ## Hazır skill'ler
 
@@ -100,6 +104,16 @@ Claude Code içinde şu iki komutu yaz:
 ```
 
 **Claude uygulamasını (claude.ai ya da masaüstü) mı kullanıyorsun?** Claude Code gerekmez: skill'i ZIP olarak indir ve ayarlardan yükle. Adım adım: [Skill'leri Claude uygulamasında kullanmak](rehberler/08-skill-uygulamada.md).
+
+## Başka yapay zekâ araçlarında kullan
+
+Skill'ler açık [Agent Skills](https://agentskills.io) biçiminde düz metin dosyaları. Bu yüzden Claude dışındaki birçok araç da aynı dosyaları okuyabiliyor: OpenAI Codex, OpenCode, ZCode, Antigravity CLI, Gemini CLI, Qwen Code, GitHub Copilot, Cursor / Grok Build ve diğerleri. Çoğunda kurulum, skill klasörlerini ana klasöründeki ortak `.agents/skills` klasörüne kopyalamaktan ibaret.
+
+- **Bizim test ettiklerimiz (16 Aralık 2026):** Antigravity CLI, OpenCode, GitHub Copilot CLI, Amp, Grok Build CLI, Kiro CLI ve Cline CLI. Hepsi skill'leri buldu ve çoğu zaman doğru olanı kendisi seçti; cevabın skill'e ne kadar uyduğu araca göre değişti (ayrıntılar test kaydında). Her kontrol bir kez çalıştırıldı ve projenin yapay zekâ asistanı tarafından değerlendirildi, bağımsız biri tarafından değil. OpenCode'da ve Cline'da e-posta skill'i bir denemede kendiliğinden açılmadı; adıyla istenince çalışıyor. [Test kaydı](../../evals/runs/2026-12-16-other-tools-compat.md)
+- **Codex (kısmen test edildi):** 17 skill'in 17'sini listeledi. Ayrı model denemelerinde doğru skill'i kendiliğinden açmaya çalıştı ama dosya okuması test ortamında başarısız oldu, yani kendiliğinden kullanımı doğrulanmadı. Skill'in adı `$` ile verilince cevaplar skill'e uygundu.
+- **Diğerleri:** resmî belgelerine göre aynı biçimi okuyorlar ama **kullanımları henüz doğrulanmadı**.
+
+Adım adım kurulum, güncelleme ve kaldırma (Windows, Mac, Linux; tek skill ya da hepsi): [Başka yapay zekâ araçlarında kullanmak](../../guides/11-use-with-other-ai-tools.md) (İngilizce). Tüm araçların durumu ve belge bağlantıları: [uyumluluk tablosu](../../README.md#use-with-other-ai-tools) (İngilizce). Bu araçlardan birini kullanıyorsan bir skill'i dene ve [sonucu bildir](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml). Yaklaşık 10 dakika sürer, kod gerekmez.
 
 ## Bu projeyi neden yaptım
 

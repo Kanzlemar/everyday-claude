@@ -24,6 +24,7 @@ La mayoría de los recursos de Claude Code están escritos por desarrolladores, 
 - [Guías](#guías)
 - [Skills listas para usar](#skills-listas-para-usar)
 - [Instala todas las skills en un paso](#instala-todas-las-skills-en-un-paso)
+- [Úsalas en otras herramientas de IA](#úsalas-en-otras-herramientas-de-ia)
 - [Cómo contribuir](#cómo-contribuir)
 
 ## Guías
@@ -43,6 +44,7 @@ La mayoría de los recursos de Claude Code están escritos por desarrolladores, 
 | 8 | [Usar estas skills en la app de Claude](../../guides/08-skills-in-the-claude-app.md) | Descarga un ZIP y súbelo: no necesitas Claude Code |
 | 9 | [Privacidad: qué compartir y qué no](../../guides/09-privacy.md) | Qué no pegar nunca y los ajustes de privacidad importantes |
 | 10 | [Resumir un PDF o documento largo](../../guides/10-summarise-a-pdf.md) | Arrastra el archivo, pega una petición lista: funciona en el plan gratuito |
+| 11 | [Usar estas skills en otras herramientas de IA](../../guides/11-use-with-other-ai-tools.md) | Codex, OpenCode, ZCode, Gemini, Copilot…: instalar, actualizar y quitar (en inglés) |
 
 ## Skills listas para usar
 
@@ -85,6 +87,16 @@ Dentro de Claude Code, escribe:
 ```
 
 ¿Solo usas la app de Claude (claude.ai o la app de escritorio)? No necesitas Claude Code: descarga la skill como ZIP y súbela en la configuración. Paso a paso (en inglés): [Usar estas skills en la app de Claude](../../guides/08-skills-in-the-claude-app.md).
+
+## Úsalas en otras herramientas de IA
+
+Las skills son archivos de texto en el formato abierto [Agent Skills](https://agentskills.io), así que muchas herramientas además de Claude pueden leerlas: OpenAI Codex, OpenCode, ZCode, Antigravity CLI, Gemini CLI, Qwen Code, GitHub Copilot, Cursor / Grok Build y otras. En la mayoría, basta con copiar las carpetas de las skills a la carpeta compartida `.agents/skills` de tu carpeta personal.
+
+- **Probadas por nosotros (16 de diciembre de 2026):** Antigravity CLI, OpenCode, GitHub Copilot CLI, Amp, Grok Build CLI, Kiro CLI y Cline CLI. Todas encontraron las skills y casi siempre eligieron solas la correcta; lo bien que la respuesta siguió la skill varió (detalles en el registro). Cada prueba se hizo una sola vez y la evaluó el asistente de IA del proyecto, no alguien independiente. En OpenCode y en Cline, la skill de correo no se activó sola una vez; al nombrarla, sí. [Registro de la prueba](../../evals/runs/2026-12-16-other-tools-compat.md)
+- **Codex (probado en parte):** listó las 17 skills. En pruebas aparte con un modelo intentó abrir la skill correcta por sí solo, pero la lectura del archivo falló en el entorno de prueba, así que su uso automático no está confirmado. Al nombrar la skill con `$`, las respuestas coincidieron con la skill.
+- **Las demás:** según su documentación oficial leen el mismo formato, pero **su uso aún no está verificado**.
+
+Instalar, actualizar y quitar paso a paso (Windows, Mac, Linux; una skill o todas): [guía](../../guides/11-use-with-other-ai-tools.md) (en inglés). Estado de cada herramienta y enlaces a su documentación: [tabla de compatibilidad](../../README.md#use-with-other-ai-tools) (en inglés). ¿Usas alguna? Prueba una skill y [cuéntanos el resultado](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): unos 10 minutos, sin programar.
 
 ## Cómo contribuir
 

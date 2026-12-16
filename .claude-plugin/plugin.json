@@ -1,7 +1,7 @@
 {
   "name": "everyday-skills",
   "description": "Tested Claude skills for real-life paperwork, country by country (official petitions, complaint letters), plus everyday writing skills for people who don't code",
-  "version": "0.12.3",
+  "version": "0.13.0",
   "author": {
     "name": "everyday-claude contributors"
   },

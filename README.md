@@ -73,6 +73,38 @@ These handle everyday writing anywhere, and reply in whatever language you write
 
 Then just ask normally: *"My landlord won't return my deposit, help me write to him."* Claude notices the skill fits and follows it.
 
+**In another AI tool** (Codex, OpenCode, ZCode, Gemini, Copilot and more): see below.
+
+## Use with other AI tools
+
+The skills are plain text in the open [Agent Skills](https://agentskills.io) format, so other AI tools can read the same files. For most tools you copy the skill folders into one shared folder, `~/.agents/skills`: **[step-by-step guide](guides/11-use-with-other-ai-tools.md)** (Windows, Mac, Linux; one skill or all; update and remove).
+
+What each status means:
+- ✅ **Verified:** we ran our skills in this tool ourselves and checked the result. Small tests so far: one run per check, graded by the maintainer's AI assistant (Claude), not by an independent grader or a lawyer ([test log](evals/runs/2026-12-16-other-tools-compat.md)). ✅ means the tool picked and used the right skill; how closely the answer then followed it varied, and some answers left out safety notes such as "not legal advice". Each tool ran with a different model and setup, so the rows can't be compared with each other.
+- 🤝 **Community verified:** someone tested it and posted a [compatibility report](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml) with evidence, and a maintainer checked it.
+- 📄 **Documented:** the tool's official docs say it reads this format, but no test with a model has confirmed yet that the tool's AI actually picks and follows our skills. It should work; it isn't proven.
+- ⛔ **Unsupported:** confirmed not to work.
+
+| Tool | Status | Folder it reads (in your home folder, per the docs) | Official docs |
+| --- | --- | --- | --- |
+| Claude Code | ✅ Verified ([all our skill tests](#how-we-test-the-skills) run on Claude) | plugin (above) or `~/.claude/skills` | [docs](https://code.claude.com/docs/en/skills) |
+| Claude app (claude.ai, desktop, phone) | 📄 Documented (the upload steps in [guide 8](guides/08-skills-in-the-claude-app.md) haven't been re-checked by us yet) | upload a ZIP | [docs](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
+| Antigravity CLI | ✅ Verified (v1.5.30: found the skills, used the right one for 2 of 2 requests, none for an unrelated one) | `~/.agents/skills` | [docs](https://antigravity.google/docs/skills/) |
+| OpenCode | ✅ Verified (v2.5.1: used the right skill for 1 of 2 requests by itself, the other when named; none for an unrelated one) | `~/.agents/skills` | [docs](https://opencode.ai/docs/skills/) |
+| OpenAI Codex | 📄 Documented ([found 17 of 17 skills](evals/runs/2026-12-16-other-tools-compat.md#codex-discovery-only-check-no-model); in [model runs](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-model-runs-auto-loading-not-confirmed) it tried the right skill by itself but couldn't read it in our test setup (cause unknown), so automatic use is unconfirmed; named with `$`, answers matched the skills) | `~/.agents/skills` | [docs](https://developers.openai.com/codex/skills) |
+| ZCode (Z.ai) | 📄 Documented | `~/.zcode/skills` | [docs](https://zcode.z.ai/en/docs/skill) |
+| Gemini CLI | 📄 Documented ([found 17 of 17 skills](evals/runs/2026-12-16-other-tools-compat.md#not-model-tested-in-this-round); no model test: Gemini CLI no longer accepts a personal Google sign-in, it points individuals to Antigravity) | `~/.agents/skills` | [docs](https://geminicli.com/docs/cli/skills/) |
+| Qwen Code | 📄 Documented (no model test: its free sign-in ended on 15 Apr 2026) | `~/.agents/skills` | [docs](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| Cursor / Grok Build ([renamed 30 Nov 2026](https://grok.com/news/cursor-is-now-grok-build)) | ✅ Verified (Grok Build CLI only, not the editor: [Grok Build CLI 2.0.21](evals/runs/2026-12-16-other-tools-compat.md#second-round-copilot-amp-grok-build-kiro): used the right skill for 2 of 2 requests, none for an unrelated one) | `~/.agents/skills` | [docs](https://docs.grok.com/build/agents-window/skills) |
+| GitHub Copilot | ✅ Verified (CLI only: [Copilot CLI 1.0.128, free plan](evals/runs/2026-12-16-other-tools-compat.md#second-round-copilot-amp-grok-build-kiro): used the right skill for 2 of 2 requests, none for an unrelated one) | `~/.agents/skills` | [docs](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Goose | 📄 Documented | `~/.agents/skills` | [docs](https://goose-docs.ai/docs/guides/context-engineering/using-skills/) |
+| Amp | ✅ Verified (CLI only: [Amp CLI build 0.0.1797422445](evals/runs/2026-12-16-other-tools-compat.md#second-round-copilot-amp-grok-build-kiro): used the right skill for 2 of 2 requests, none for an unrelated one) | `~/.agents/skills` | [docs](https://ampcode.com/docs/customize/skills) |
+| Windsurf / Devin Desktop (Windsurf's docs now point here) | 📄 Documented | `~/.agents/skills` | [docs](https://docs.devin.ai/desktop/cascade/skills) |
+| Kiro | ✅ Verified (CLI only: [Kiro CLI 3.11.0](evals/runs/2026-12-16-other-tools-compat.md#second-round-copilot-amp-grok-build-kiro): used the right skill for 2 of 2 requests, none for an unrelated one) | `~/.kiro/skills` (Kiro CLI 3.7.1+ also `~/.agents/skills`) | [docs](https://kiro.dev/docs/skills/) |
+| Cline | ✅ Verified (CLI only: [Cline CLI 3.0.76, free model](evals/runs/2026-12-16-other-tools-compat.md#cline-later-the-same-evening): used the right skill for 1 of 2 requests by itself, the other when named; none for an unrelated one) | `~/.cline/skills` | [docs](https://docs.cline.bot/features/skills) |
+
+Docs for every tool checked on **16 December 2026**. Our own tests ran the same day, mostly with the skills in a project folder (`.agents/skills`; Kiro `.kiro/skills`, Cline `.cline/skills`) and for Grok Build in `~/.agents/skills`; the home-folder paths in the table come from each tool's docs. Use one of these tools? [Test a skill and report the result](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): no coding, and once a maintainer has checked your report, the tool moves to 🤝 (or ⛔ if it doesn't work).
+
 ## See it in action
 
 **You type:**
@@ -144,6 +176,7 @@ Plain-English guides for people who don't code. Start with **[Start here](guides
 | 8 | [Using these skills in the Claude app](guides/08-skills-in-the-claude-app.md) | Download a ZIP and upload it: no Claude Code needed |
 | 9 | [Privacy: what to share, and what not to](guides/09-privacy.md) | What never to paste, placeholders, and the privacy settings that matter |
 | 10 | [Summarise a long PDF or document](guides/10-summarise-a-pdf.md) | Drag in a file, paste a ready-made request: works on the free plan |
+| 11 | [Use these skills with other AI tools](guides/11-use-with-other-ai-tools.md) | Codex, OpenCode, ZCode, Gemini, Copilot…: install, update and remove |
 
 ## Contributing
 
@@ -175,4 +208,4 @@ Thank you to everyone who has improved this project:
 
 [MIT](LICENSE). Use it, share it, change it.
 
-This is an independent community project and is not affiliated with Anthropic.
+This is an independent community project and is not affiliated with Anthropic or with any of the AI tools named above; their names belong to their owners.

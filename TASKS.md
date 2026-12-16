@@ -26,6 +26,10 @@ The project's main goal: a tested skill for real-life paperwork in every country
 
 **10-minute version:** add your country's row to the formal-letter skill's country notes ([#15](https://github.com/Potatohh/everyday-claude/issues/15)).
 
+## Test a skill in the AI tool you use (about 10 minutes)
+
+Use Codex, ZCode, Gemini CLI, Qwen Code, Goose or Windsurf / Devin Desktop? They are only **documented**: their docs say they read our skill format, but use is not verified yet. Copilot, Amp, Grok Build, Kiro and Cline were checked once each in their command-line versions, so a report from their editor or app versions helps too (Codex, tested partially: it [lists our skills](evals/runs/2026-12-16-other-tools-compat.md#codex-discovery-only-check-no-model), but in [our model runs](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-model-runs-auto-loading-not-confirmed) its skill file reads failed, so a log showing it load a skill by itself is still wanted). Install one skill ([guide 11](guides/11-use-with-other-ai-tools.md)), try it with made-up details, and [post the result](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml). Once a maintainer has checked your report, you can open a pull request that changes your tool's row in the [README table](README.md#use-with-other-ai-tools) to 🤝 with a link to it.
+
 ## Very easy (great first contribution)
 
 - [ ] Add one missing term to the glossary, about 5 minutes ([#5](https://github.com/Potatohh/everyday-claude/issues/5))

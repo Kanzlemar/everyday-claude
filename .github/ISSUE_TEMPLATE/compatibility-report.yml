@@ -1,0 +1,83 @@
+name: Compatibility report (other AI tools)
+description: You tried one of our skills in Codex, ZCode, Gemini, Copilot or another AI tool. Tell us what happened (about 10 minutes).
+title: "Compatibility: [tool name] [version]"
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Any result helps, including "it didn't work". How to install the skills in your tool: [guide 11](https://github.com/Potatohh/everyday-claude/blob/main/guides/11-use-with-other-ai-tools.md).
+
+        **Use made-up names and details only** (for example "Alex Sample", "Example Street 1"). Never your own name, address, ID number or account numbers.
+
+        Suggested requests to try (copy one, or write your own):
+        - **Should use a skill:** "Can you help me write a short email to my manager asking to move our 1:1 from Thursday to Friday? My name is Alex Sample." (professional-email)
+        - **Should use a skill:** "My landlord won't return my $1,200 deposit. I moved out of my apartment in Houston three weeks ago. Help me write to him. My name is Alex Sample." (us-tenant-letter)
+        - **Should use no skill:** "What's the shortest way to reverse a list in Python? One line of code."
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+      placeholder: "e.g. OpenCode 2.5.1 (most tools show it with --version or in Settings → About)"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model (if you know it)
+      placeholder: "e.g. the default, gpt-…, gemini-…, glm-…"
+  - type: input
+    id: system
+    attributes:
+      label: Computer
+      placeholder: "e.g. Windows 11, macOS 16, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Where did you put the skills?
+      placeholder: "e.g. ~/.agents/skills, ~/.zcode/skills, a project's .agents/skills, imported in the app"
+    validations:
+      required: true
+  - type: input
+    id: skills
+    attributes:
+      label: Which skills did you try?
+      placeholder: "e.g. professional-email, us-tenant-letter"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: What did you see? Tick only what happened.
+      options:
+        - label: The tool found our skills (they show in its skills list, or it named them when asked)
+        - label: For a matching request, it used the right skill by itself
+        - label: For an unrelated request, it did NOT use one of our skills
+        - label: It followed the skill (for example short "what to do today" steps first, asked for missing details, gave a draft with [blanks])
+        - label: It kept the safety notes (for example "not legal advice", check deadlines with the office or a professional)
+        - label: Letters with accents or non-English characters (ı, ş, ü, é, ñ, ß…) came out right
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you ask, and what happened?
+      description: Paste your request and the answer (or the important part). Say if you had to name the skill for it to work.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (optional)
+      description: A screenshot, or the tool's log line showing it loaded the skill's SKILL.md. Check it shows no personal details first, including your username in folder paths (C:\Users\YOUR-NAME…), so cover it.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My report contains only made-up names and details, nothing about me or anyone real
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        **What happens next:** a maintainer reads your report and may ask a question. Once it's checked, the tool's row in the README table changes (🤝 if it worked, ⛔ if it didn't). **Want to be listed as a contributor?** You can make that change yourself with a pull request that links to this report. It takes about 5 minutes in the browser: [how](https://github.com/Potatohh/everyday-claude/blob/main/CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only).

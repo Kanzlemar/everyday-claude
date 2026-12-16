@@ -5,7 +5,9 @@ No packages needed: run it with `python scripts/validate.py` from the repo root.
 What it checks:
 1. Every skills/<folder>/SKILL.md has front matter with a `name` equal to the
    folder name (lowercase letters, digits and hyphens, at most 64 characters)
-   and a `description` of at most 1024 characters, without < or >.
+   and a `description` of at most 1024 characters, without < or >, and
+   without an unquoted ': ' or ' #' (that breaks YAML, and Claude and
+   other tools then load the skill without its description).
 2. .claude-plugin/plugin.json lists every skill folder, and nothing else, and
    its version matches marketplace.json.
 3. The README links to every skill.
@@ -52,7 +54,13 @@ def front_matter(text):
 skill_dirs = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
 for folder in skill_dirs:
     rel = folder.relative_to(ROOT).as_posix()
-    fields = front_matter((folder / "SKILL.md").read_text(encoding="utf-8"))
+    text = (folder / "SKILL.md").read_text(encoding="utf-8")
+    fields = front_matter(text)
+    header = text[: text.find("\n---", 3)] if text.startswith("---") else ""
+    raw_description = re.search(r"^description:[ \t]*(.*)$", header, re.M)
+    raw_description = raw_description.group(1).strip() if raw_description else ""
+    if raw_description[:1] not in ("'", '"') and (": " in raw_description or " #" in raw_description):
+        error(f"{rel}/SKILL.md: the description contains ': ' or ' #', which breaks YAML (Claude and other tools then load the skill without its description). Use a dash or comma instead, or put the description in quotes")
     if fields is None:
         error(f"{rel}/SKILL.md: missing front matter (--- name / description ---)")
         continue
