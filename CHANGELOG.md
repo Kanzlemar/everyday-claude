@@ -3,7 +3,7 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release.
 
-## 0.13.0 (candidate, not released yet)
+## 0.13.0 (17 December 2026)
 
 - **Use the skills in other AI tools.** Apart from the changes below (turkey-tenant-letter, resume-builder, us-unemployment-appeal, seven YAML descriptions), the skills haven't changed: the same files in `skills/` work in Claude and in other tools that read the open Agent Skills format. New:
   - [Guide 11: use these skills with other AI tools](guides/11-use-with-other-ai-tools.md): which folder each tool reads, copy-paste install commands for Windows, Mac and Linux (one skill or all), a no-terminal way with the ZIP, and how to update and remove. The commands never replace or delete a folder that's already there: each download goes into a new temporary folder and stops if it fails, the other blocks do nothing unless the download ran in the same window, and updating or removing moves only the one skill you name into a backup folder.
