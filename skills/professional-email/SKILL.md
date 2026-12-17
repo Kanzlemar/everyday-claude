@@ -1,6 +1,6 @@
 ---
 name: professional-email
-description: Turns rough notes into a clear, polite work email — requests, follow-ups, reminders, apologies, saying no, chasing an unpaid invoice, introductions, and emails to professors, managers, clients or public offices. Also rewrites a draft the user already has. Use when the user asks for an email, a reply, a message to a boss/teacher/client, or says "make this sound professional".
+description: Writes or rewrites a work or formal email or message, even a short or simple one — requests, follow-ups, reminders, apologies, saying no, chasing an unpaid invoice, introductions, and emails to professors, managers, clients or public offices. Use whenever the user asks for an email, a reply or a message to a boss, teacher, client or office, or says "make this sound professional", even if it looks simple. Keeps the ask clear, does not invent facts, and gives a short and a fuller version. For complaint, refund or repair letters use formal-letter; for Türkiye's public institutions use turkey-official-petition; for tenant, debt, benefits or immigration letters use the matching country skill; for meeting recaps use meeting-notes.
 license: MIT
 ---
 

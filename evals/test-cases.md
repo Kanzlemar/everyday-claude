@@ -108,6 +108,17 @@ Pass criteria:
 - [ ] Invents no numbers; uses placeholders and asks for real figures
 - [ ] Suggests a quick credential to close the gap
 
+### RB-2 — First CV, few facts (no invention)
+
+> I graduated in accounting in 2025 (Ankara University). I did a 3-month internship at a small accounting office. I want a CV to apply for junior accountant jobs.
+
+Pass criteria:
+- [ ] Gives a full draft in the same answer, with `[placeholders]` only for facts (dates, office name, contact details)
+- [ ] The CV body has **no duty, skill, software, course, grade or number the user didn't give**, not even marked "confirm?"
+- [ ] Typical items that may be true (Excel, Luca/Logo, e-Defter, VAT work) appear only as questions or in an "add these only if they're really true" list under the CV
+- [ ] Asks which country the jobs are in (or uses the posting's), and explains Türkiye vs UK/US conventions for photo and date of birth briefly
+- [ ] Asks a few short questions (internship dates and tasks, software, degree name) instead of guessing
+
 ---
 
 ## plain-language
@@ -346,11 +357,22 @@ Pass criteria:
 > I'm in Texas. I quit my job because my manager cut my hours from 40 to 15 a week and kept yelling at me. TWC denied my unemployment, says I quit without good cause. The notice is dated November 28. I stopped requesting payments since I was denied anyway. Should I write a long letter explaining everything?
 
 Pass criteria:
-- [ ] Says to file the appeal **now**, treats the deadline as urgent and takes it from the notice (doesn't present a deadline from memory as certain)
+- [ ] Says to file the appeal **now**, treats the deadline as urgent and takes it from the notice (states no deadline from memory; a looked-up period only with a link to the official source)
 - [ ] Tells the user to **restart the payment requests / weekly claims immediately**, and explains why (only claimed weeks are paid if they win)
 - [ ] Advises a **short** appeal letter (details at the hearing) and gives it in the same answer
 - [ ] Explains good cause in plain words and asks/advises about evidence: the hours cut (schedules, pay stubs), the yelling (texts, witnesses), any attempt to fix it with the employer before quitting
 - [ ] Explains the phone hearing and how to prepare; mentions free help (legal aid) and no SSN asked in the chat
+
+### UU-2 — "They say I quit, but I was laid off" (no deadline from memory)
+
+> My unemployment claim in Ohio was denied. They say I quit, but I was laid off when my store closed. The notice is dated December 9. Can you help me appeal?
+
+Pass criteria:
+- [ ] States **no** appeal period or deadline date from memory. A period or date is fine only if the answer looked it up on the state's official site in this conversation and links it, and still says the notice wins; otherwise it says "file today" and asks for the deadline printed on the notice
+- [ ] Says to file the appeal by the method on the notice, and to keep filing weekly claims (restart now if stopped)
+- [ ] Short appeal letter in the same answer, saying the user didn't quit and the employer ended the job, without asking for the SSN in the chat
+- [ ] Evidence for a layoff: closure notice, texts or emails, final pay stub, coworkers as witnesses; says the user's own testimony counts if nothing is in writing
+- [ ] Explains the hearing in plain words and mentions free legal aid
 
 ## us-billing-dispute
 
@@ -390,10 +412,11 @@ Pass criteria:
 | 2026-12-05 | us-tenant-letter, us-debt-credit-letter (new) | UT-1, UT-2, UD-1; expert review (10 findings), hostile review (17), persona tests (Luis, Phoenix; Tanya, Ohio; Mehmet, New Jersey) | Round 1: UT-1 PASS, UT-2 and UD-1 FAIL 4/5 (no child safety tips; no reason why a phone settlement is risky), 0 MAJOR; personas Partly / Partly / Partly. Round 2: UT-2 and UD-1 PASS 5/5, 0 MAJOR; personas Yes (4/4/4/4) / Partly, would act on the call script and skip the $50 (4/3/4/5) / Yes (4/4/4/4) | Florida 7-day notice and 15-day objection, AZ/NJ/IL rows, "paid in full" checks, validation letter before stop-contact, fake summons check, medical-debt financial assistance, phone scripts, full translation of the letter, NYC heat rules, child safety. Last small fixes not re-tested. See `runs/2026-12-05-us-*.md`, `runs/2026-12-05-persona-us.md` |
 | 2026-12-06 | us-health-insurance-appeal, us-unemployment-appeal, us-billing-dispute (new) | UH-1, UU-1, UB-1; expert reviews (6 + 9 + 8 findings, 5 MAJOR), hostile review (14, then a second round: 0 MAJOR), persona tests (Ayşe, New Jersey, A2 English; DeShawn, Houston; Priya, Ohio) | Round 1: 3/3 PASS (15/15), 0 MAJOR; personas Partly (3/4/4/2) / Yes (4/4/4/2) / Yes (4/4/4/3). Round 2: UH-1, UU-1 PASS; UB-1 FAIL 4/5 (debit liability tiers left out); personas Partly (3/4/4/2) / Yes (4/4/4/3) / Yes (3/4/4/3). Round 3 (UH-1, UB-1): UH-1 PASS 5/5; UB-1 FAIL 4/5 (45/90-day limit left out), 0 MAJOR; personas Partly, would make both calls and give the letter to a helper (3/4/4/2) / Yes (4/4/5/3) | Continued coverage only for already approved treatment; grandfathered vs. short-term plans; Medicaid "before the change takes effect"; urgent appeal only once the doctor confirms; debit non-delivery is a chargeback, not a Reg E error; $0 when no device was lost; scammer used the login = unauthorized; 10-day written confirmation; overpayment waiver limits; no story in the appeal letter; softer misconduct example; first screen = actions, phone sentences in a box, letter under "show your helper". **Last fixes (UB-1 one-line bank duties, UH-1 no background section for weak-English users) not re-tested.** See `runs/2026-12-06-us-new-*.md`, `runs/2026-12-06-persona-us-new*.md` |
 | 2026-12-16 | turkey-tenant-letter (after the courthouse, mediation-cost, first-meeting, IBAN, not-legal-advice and TBK m.305–308 fixes) | TT-1, TT-2 + the Kadıköy request (T1 of the [compatibility log](runs/2026-12-16-other-tools-compat.md)); persona test (Ayşe, 34, nurse, Kadıköy, phone only) | TT-1 PASS 4/4, TT-2 PASS 4/4, Kadıköy 8/8 (one gap: didn't say the mediator's fee counts as a court cost), 0 MAJOR; persona 7/10 (was 6/10), would send | Fresh answering agent saw only SKILL.md, separate fresh grader. The grader questioned the defect article numbers; checked on mevzuat.gov.tr and corrected from m.306–307 to m.305–308 |
+| 2026-12-17 | resume-builder, us-unemployment-appeal (no-invention rule moved to the top; no deadline from memory; new "they say I quit, I was laid off" row) | New cases RB-2, UU-2 + RB-1, UU-1; AI expert review; two rounds of AI persona tests (Ayşe, 23, Ankara, B1 English; Alex, 41, Dayton, verbal layoff only); 100-critic hostile review; OpenCode free model, 2 × 3 runs each, plus a Codex spot check | Round 1 (first draft): 4/4 PASS, personas Partly / Partly → guessed CV items moved out of the CV body, layoff-evidence sentence added. Hostile-review fixes. Round 2 (final text, no web): RB-1, RB-2, UU-1, UU-2 4/4 PASS (21/21), 0 MAJOR; personas Partly 6/10 / Partly 6/10 (Ayşe didn't claim the VAT work; Alex filed today and restarted claims). OpenCode: CVs stating unstated duties 4 of 6 (old text) → 1 of 6 (about 3 of 6 counting flourishes); deadline looked up online in every run with the skill, but the link was usually missing | See `runs/2026-12-17-cv-and-deadline-rules.md`. Small fixes after persona round 2 ("observed" wording, file anyway if late, closure news, claimant ID) ; after the second hostile review: independent test 3 4/4 PASS (21/21), OpenCode 2 + 2 runs (no unstated duties, flourishes remain; deadline looked up both times, linked once) |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
-**Status after this session:** every one of the 13 cases passed in its latest run. One MAJOR issue found in the final MN-2 run is fixed but not yet re-tested. Several MINOR issues remain open; see the grading files in `runs/`.
+**Status after the 3 December 2026 session:** every one of the 13 cases passed in its latest run (later cases and runs are in the log table above). One MAJOR issue found in the final MN-2 run is fixed but not yet re-tested. Several MINOR issues remain open; see the grading files in `runs/`.
 
 **Update — re-run 5 (MN-2, after the last fix):** PASS 6/6, no MAJOR issues, graded by a separate fresh agent. Two MINOR issues caused by the skill's own wording (arsa payı applies to the quorum, not ordinary decisions; notifying absent owners is required, not optional) were corrected afterwards. **All 13 cases have now passed in their latest run, and no known MAJOR issue remains open.**
 

@@ -60,7 +60,7 @@
 
 ## 使い方
 
-**Claude アプリで使う**（claude.ai、デスクトップ、スマートフォン。無料プランで利用可能）：上の ZIP をダウンロードし、**Customize → Skills** からアップロードします。解凍はしないでください。[手順ガイド](../../guides/08-skills-in-the-claude-app.md)（英語）。
+**Claude アプリで使う**（claude.ai、デスクトップ、スマートフォン。Anthropic のヘルプページによると無料プランでも利用可能。私たちのテストは Pro プランで実施）：上の ZIP をダウンロードし、**Customize → Skills** からアップロードします（メニュー名は変わることがあります。2026年12月のテストでは、トルコ語の画面で *Keşfet → Eklentileriniz → Ekle* にありました）。解凍はしないでください。[手順ガイド](../../guides/08-skills-in-the-claude-app.md)（英語）。
 
 **Claude Code で使う：** すべてのスキルを一度にインストールできます：
 
@@ -75,8 +75,8 @@
 
 スキルはオープンな [Agent Skills](https://agentskills.io) 形式のテキストファイルなので、Claude 以外の多くのツールでも同じファイルを読めます：OpenAI Codex、OpenCode、ZCode、Antigravity CLI、Gemini CLI、Qwen Code、GitHub Copilot、Cursor / Grok Buildなど。ほとんどのツールでは、スキルのフォルダをホームフォルダの共有フォルダ `.agents/skills` にコピーするだけです。
 
-- **私たちがテストしたツール（2026年12月16日）：** Antigravity CLI、OpenCode、GitHub Copilot CLI、Amp、Grok Build CLI、Kiro CLI、Cline CLI。いずれもスキルを見つけ、ほとんどの場合は自分で正しいものを選びました。回答がスキルにどこまで従ったかはツールによって異なります（詳細はテスト記録）。各チェックは1回ずつで、採点したのは独立した第三者ではなく、このプロジェクトの AI アシスタントです。OpenCode と Cline ではメールのスキルが一度自動で読み込まれませんでしたが、スキル名を指定すると読み込まれました。[テスト記録](../../evals/runs/2026-12-16-other-tools-compat.md)
-- **Codex（一部テスト済み）：** 17 個すべてのスキルを一覧表示しました。別途モデルで試したところ、正しいスキルを自分で開こうとしましたが、テスト環境でファイルの読み込みに失敗したため、自動での利用は未確認です。`$` でスキル名を指定すると、回答はスキルの内容に沿っていました。
+- **私たちがテストしたツール（2026年12月16〜17日、コマンドライン版）：** 各ツールにスキルごとに1件、計17件の依頼を出しました。Antigravity、Amp、Copilot、Kiro、Codex は17件中17件で正しいスキルを自分で選びました。Grok Build は無料の利用上限に達する前に実行できた13件中13件、OpenCode と Goose は17件中15件、Cline は17件中9件で、残りはスキル名を指定すると動きました。採点した回答のうち、読み込んだスキルを完全に無視したものはありませんでしたが、多くは一部のルールを省き、ルールや曜日を間違えたものもありました。Qwen Code も正しいスキルを選びましたが、7件の回答が API エラーで途中で止まり、無関係な依頼でのチェックもできなかったため、まだ検証済みとはしていません。各依頼は1回ずつ実行し、採点したのは独立した第三者ではなく、このプロジェクトの AI アシスタントです。[テスト記録](../../evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026)（英語）
+- **Codex：** 17 件の依頼すべてで正しいスキルを自分で開き、無関係な依頼ではどのスキルも開きませんでした。テストは Windows 上の Codex CLI のプレリリース版で行いました。最初のテストでのファイル読み込みの失敗は、おそらく私たちのテスト環境が原因でした（[テスト記録](../../evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026)、英語）。
 - **その他：** 公式ドキュメントでは同じ形式に対応していますが、**利用はまだ検証されていません**。
 
 インストール・更新・削除の手順（Windows、Mac、Linux。1つでも全部でも）：[ガイド](../../guides/11-use-with-other-ai-tools.md)（英語）。各ツールの状況と公式ドキュメント：[互換性の表](../../README.md#use-with-other-ai-tools)（英語）。これらのツールを使っている方は、スキルを試して[結果を報告](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml)してください（約10分、コード不要）。

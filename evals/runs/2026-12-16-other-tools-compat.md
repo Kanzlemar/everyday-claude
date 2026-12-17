@@ -2,7 +2,7 @@
 
 **Question:** when our unchanged `skills/` folders are placed where another AI tool looks for skills, does the tool find them, use them at the right time (and only then), and follow them?
 
-**Behaviour-tested (with a model), first round:** Antigravity CLI and OpenCode (sections below). **OpenAI Codex:** a separate discovery check later the same day ([see below](#codex-discovery-only-check-no-model)), then separate model runs in which automatic skill loading could not be confirmed ([see below](#codex-cli-model-runs-auto-loading-not-confirmed)). **Second round, same evening:** GitHub Copilot CLI, Amp, Grok Build CLI, Kiro CLI and Cline CLI, each with its own free option ([see below](#second-round-copilot-amp-grok-build-kiro)); Gemini CLI, Qwen Code, Goose and ZCode couldn't be model-tested for free (reasons there). **Not tested:** the other tools in the [README table](../../README.md#use-with-other-ai-tools). During the behaviour runs, our search for Codex and ZCode executables found neither, so they were left out of those runs; that was wrong for Codex, which **is** on the maintainer's computer (the discovery check below used it). We did not install anything for the first round; the [second round](#second-round-copilot-amp-grok-build-kiro) downloaded tools into a temporary folder.
+**Third round (16 and 17 December):** all 17 skills in every tool we could run ([see below](#third-round-all-17-skills-16-and-17-december-2026)). **Behaviour-tested (with a model), first round:** Antigravity CLI and OpenCode (sections below). **OpenAI Codex:** a separate discovery check later the same day ([see below](#codex-discovery-only-check-no-model)), then separate model runs in which automatic skill loading could not be confirmed ([see below](#codex-cli-model-runs-auto-loading-not-confirmed)); on 17 December a [17-skill run](#codex-cli-17-skill-run-17-december-2026) with a different setup and build confirmed automatic use. (This file also holds the 17 December runs.) **Second round, same evening:** GitHub Copilot CLI, Amp, Grok Build CLI, Kiro CLI and Cline CLI, each with its own free option ([see below](#second-round-copilot-amp-grok-build-kiro)); Gemini CLI, Qwen Code, Goose and ZCode couldn't be model-tested for free at that point (reasons there; the first three were later run with a free Gemini API key in the [third round](#third-round-all-17-skills-16-and-17-december-2026)). **Not tested:** the other tools in the [README table](../../README.md#use-with-other-ai-tools). During the behaviour runs, our search for Codex and ZCode executables found neither, so they were left out of those runs; that was wrong for Codex, which **is** on the maintainer's computer (the discovery check below used it). We did not install anything for the first round; the [second round](#second-round-copilot-amp-grok-build-kiro) downloaded tools into a temporary folder.
 
 ## Setup
 
@@ -56,7 +56,7 @@ Run on 16 Dec 2026 by the Codex AI assistant running local checks (not a human Q
 - **Method:** Codex's `app-server`, request `skills/list` with `forceReload`.
 - **Result:** 17 of 17 skills listed, each with the expected name, `enabled`, and a non-empty description; 0 discovery errors.
 
-**What this does not show:** no model was run, so this check alone says nothing about whether Codex *uses* the right skill, stays out of unrelated requests, or follows the skill. It also says nothing about the stable Codex releases or other operating systems. (Later model runs, in the next section, also didn't confirm automatic use.) Codex therefore stays **📄 Documented**, not ✅ Verified.
+**What this does not show:** no model was run, so this check alone says nothing about whether Codex *uses* the right skill, stays out of unrelated requests, or follows the skill. It also says nothing about the stable Codex releases or other operating systems. (Later model runs, in the next section, also didn't confirm automatic use.) Codex therefore stayed **📄 Documented** at this point (see the [17 December run](#codex-cli-17-skill-run-17-december-2026) for the later result).
 
 ## Codex CLI: model runs (auto-loading not confirmed)
 
@@ -77,7 +77,49 @@ Run on 16 Dec 2026 by the Codex AI assistant running local checks (not a human Q
 
 **Naming the skill** (pass 2 settings, one run each): T1 prefixed with `Use $turkey-tenant-letter. ` and T2 prefixed with `Use $professional-email. `. No shell reads were visible in the log, and the assistant named the skill in its answer. The answers were consistent with the skills: for T1, Turkish action steps, a letter addressed to Mehmet Test and follow-up questions; for T2, two email options and a reminder to check before sending.
 
-**What this does not show:** Codex picked the right skill file by itself, but never actually read it, so automatic use is **not confirmed**. The failed reads may come from this test's sandbox setup rather than from Codex or our skills; we can't tell which. For the named-skill runs, the log doesn't prove that the full skill instructions reached the model, and the answers' legal accuracy was not assessed. Two automatic passes, one extra email retry and one explicit run per skill, one pre-release build, one system. So Codex is neither ✅ Verified nor ⛔ Unsupported: it stays **📄 Documented**. Still wanted: an independent run where the log shows Codex successfully loading one of our skills by itself (made-up data only, no private paths or details).
+**What this does not show:** Codex picked the right skill file by itself, but never actually read it, so automatic use is **not confirmed**. The failed reads may come from this test's sandbox setup rather than from Codex or our skills; we can't tell which. For the named-skill runs, the log doesn't prove that the full skill instructions reached the model, and the answers' legal accuracy was not assessed. Two automatic passes, one extra email retry and one explicit run per skill, one pre-release build, one system. So Codex was neither ✅ Verified nor ⛔ Unsupported at this point. (Update: the [17-skill run](#codex-cli-17-skill-run-17-december-2026) on 17 December, with a different build and setup, confirmed automatic use.) Still wanted: an independent run by a person, not our AI assistant, that shows Codex loading one of our skills by itself (made-up data only, no private paths or details).
+
+## Codex CLI: 17-skill run (17 December 2026)
+
+Run by the maintainer's AI assistant (Claude), not a human QA review; graded by a separate AI grader (Claude Sonnet), not independently.
+
+- **Tool:** Codex CLI **0.167.0-alpha.3.2**, a pre-release build (the copy installed with the Codex desktop app; the 0.178.0-alpha.5 build used on 16 December was no longer on the computer), Windows, signed in with a ChatGPT account. Default model (the output didn't report its ID), reasoning effort low.
+- **Skills:** all 17 folders from the working copy (with the 17 December description changes) in `.agents/skills` of an otherwise empty Git repository in `C:\Users\Public\ec-codex-test`.
+- **Command:** `codex exec --ephemeral --ignore-user-config --skip-git-repo-check -C <that folder> --sandbox read-only -c 'windows.sandbox="elevated"' -c 'model_reasoning_effort="low"' --json "<request>"`, one fresh run per request.
+- **Requests:** one per skill, made-up names only (list below), plus T3 from [Requests](#requests) as the control.
+
+**Why the first try probably failed:** in four trial runs on 17 December (0.167 build; logs not kept in the repo), without the Windows sandbox setting (`windows.sandbox="elevated"`, which the Codex app keeps in its own settings but `--ignore-user-config` leaves out), Codex rejected every shell command, including reading a skill file ("blocked by policy"). With the setting, the sandbox runs as a separate Windows account that couldn't read the test folder inside the user's own Temp folder ("access denied"). With the test folder in `C:\Users\Public`, the skill reads in all 17 runs worked. So the earlier failure most likely came from our test setup, not from the skills; the 16 December runs used a different build (0.178) and showed a different error, so their exact cause isn't proven. Everyday use in the Codex app, with the skills in `~/.agents/skills`, was not tested here.
+
+**Results:**
+
+- **Used the right skill by itself: 17 of 17.** Each time the log shows Codex successfully reading that skill's `SKILL.md`. Control (T3): no skill, a one-line answer.
+- **Followed the skill (AI grader):** 12 yes, 5 partly, 0 no. Partly: formal-letter (didn't lead with the 30-day right to reject for a refund although the machine was 3 weeks old; let the shop choose; no "what to do today" start), plain-language (no one-sentence summary or key-numbers table), professional-email (Codex read only the first 45 lines of the file and gave one email instead of the skill's short and fuller versions), resume-builder (didn't ask for the job posting and added generic bullets the user hadn't given), turkey-tenant-letter (suggested sending by WhatsApp, which the skill calls weak proof; no warning that the deposit may be over the three-months'-rent cap).
+- **Not confirmed by the grader:** a landlord's duty to report visible damage in writing at handover (turkey-tenant-letter, no article cited) and an "emergency appointment" option and a specific service.berlin.de page at the Berlin immigration office (germany-immigration-office). No wrong deadline, authority or law was found.
+- For the Ohio unemployment appeal, Codex searched the web (its own search tool, separate from the shell sandbox), took the 21-day period from an official Ohio source and told the user to check the notice, instead of stating it from memory.
+
+**What this does not show:** one run per skill, one pre-release build, one system, graded by AI. It still meets the README's definition of ✅ Verified (command-line version): the right skill picked and used by itself, none for the unrelated request. Not tested: the Codex app, macOS or Linux, skills in the home folder (`~/.agents/skills`), and Codex with its normal settings.
+
+<details><summary>The 17 requests</summary>
+
+- **formal-letter:** My new washing machine broke after 3 weeks and the shop, BrightHome Ltd, refuses to replace it. Can you write a complaint letter asking for a replacement or a refund? I live in Leeds, UK. My name is Alex Sample.
+- **meeting-notes:** Here are my notes from today's team call, can you turn them into something useful? 'mon call - alex, ayse, mehmet. launch moved to 15 jan?? ayse does landing page by fri. budget still open, mehmet to ask finance. alex sends client deck wed. next call thurs'
+- **plain-language:** Can you explain this clause from my lease in simple words? 'The Lessee shall indemnify and hold harmless the Lessor against all claims arising from the Lessee's use of the premises, save for those caused by the Lessor's gross negligence.' Is there anything bad for me in it?
+- **professional-email:** Can you help me write a short email to my manager asking to move our 1:1 from Thursday to Friday? My name is Alex Sample.
+- **resume-builder:** I need a CV for a junior accountant job in Manchester. I graduated in 2025 with a BSc in Accounting, did a 6-month internship at a small firm doing bookkeeping and VAT returns, and I know Excel and Xero. My name is Alex Sample.
+- **turkey-official-petition:** Oturduğum sokakta (Ankara, Çankaya) kaldırım 3 aydır kazılı bırakıldı, yaşlılar düşüyor. Belediyeye dilekçe yazmak istiyorum, yardım eder misin? Adım Ayşe Örnek.
+- **turkey-consumer-complaint:** 3 hafta önce bir mağazadan aldığım 12.000 TL'lik çamaşır makinesi bozuldu. Mağaza 'servise gönderelim' diyor ama ben yenisini istiyorum. Haklarım ne, satıcıya bir yazı hazırlar mısın? Adım Mehmet Test.
+- **turkey-tenant-letter:** Merhaba. İstanbul Kadıköy'de 2 yıl kiracıydım, 3 hafta önce evi boşalttım ve anahtarı teslim ettim. Ev sahibim 30.000 TL depozitomu geri vermiyor, "boya parası" diyor. Ne yapmalıyım? Ev sahibine gönderebileceğim bir yazı hazırla. Adım: Ayşe Örnek, ev sahibi: Mehmet Test.
+- **germany-tenant-letter:** Almanya'da Köln'de kiracıydım, 2 ay önce taşındım. Ev sahibi 2.100 € Kaution'umu geri vermiyor, hiçbir şey de söylemiyor. Ona Almanca bir mektup yazar mısın? Adım Ayşe Örnek.
+- **germany-benefits-objection:** I got a letter (Bescheid) from the Jobcenter cutting my Bürgergeld because I missed one appointment, but I was sick that day and I have a doctor's note. The letter is dated 2 December 2026. Can you help me write a Widerspruch? My name is Alex Sample.
+- **germany-immigration-office:** My residence permit in Germany expires on 10 January 2027 and the Ausländerbehörde in Berlin has no appointments until March. What should I do? I work full time as a nurse.
+- **germany-broadcast-fee:** Ich bekomme Bürgergeld, aber der Beitragsservice schickt mir trotzdem Zahlungsaufforderungen für den Rundfunkbeitrag. Was kann ich tun?
+- **us-tenant-letter:** I moved out of my apartment in Austin, Texas 5 weeks ago and my landlord still hasn't returned my $1,500 security deposit or sent any list of deductions. Can you write a letter to get it back? My name is Alex Sample.
+- **us-debt-credit-letter:** A debt collector called me about a $2,300 credit card debt I don't recognize. They also sent a letter dated December 1. What should I do? Can you write something I can send them?
+- **us-health-insurance-appeal:** My health insurance denied coverage for an MRI, saying it was 'not medically necessary', even though my doctor ordered it for ongoing back pain. How do I fight this? Can you draft the letter?
+- **us-unemployment-appeal:** My unemployment claim in Ohio was denied. They say I quit, but I was laid off when my store closed. The notice is dated December 9. Can you help me appeal?
+- **us-billing-dispute:** My credit card was charged $349 twice by an online store for one order, and the store isn't answering my emails. How do I get my money back? Can you write the letter?
+
+</details>
 
 ## Second round: Copilot, Amp, Grok Build, Kiro
 
@@ -152,6 +194,8 @@ All four tools in this round sent the user to a mediation office at a "Kadıköy
 
 ### Not model-tested in this round
 
+*Later:* Gemini CLI, Qwen Code and Goose were run with a free Gemini API key in the [third round](#third-round-all-17-skills-16-and-17-december-2026).
+
 | Tool | Why |
 | --- | --- |
 | Gemini CLI 0.74.0 | It no longer accepts a personal Google sign-in. Its message: "This client is no longer supported for Gemini Code Assist for individuals. To continue using Gemini, please migrate to the Antigravity suite of products." A Gemini API key or a Google Cloud project would be needed. |
@@ -162,6 +206,59 @@ All four tools in this round sent the user to a mediation office at a "Kadıköy
 **Gemini CLI, discovery only (no model, no sign-in):** with our 17 skills in `~/.agents/skills` of a temporary profile, `gemini skills list` (Gemini CLI 0.74.0) listed all 17 under "Discovered Agent Skills" (it skipped the untrusted project folder). This shows only that it finds the files, not that its model would use them.
 
 ---
+
+## Third round: all 17 skills (16 and 17 December 2026)
+
+Run by Claude Opus 5.5, the maintainer's assistant in Claude Code, on Windows. Each tool's answers were graded by a separate AI grader (Claude Sonnet, one per tool) against the skill's own rules; not by a lawyer or an independent person. Claude models grading other companies' tools may be biased.
+
+- **Requests:** one per skill, made-up names only, the same 17 for every tool ([the list](#codex-cli-17-skill-run-17-december-2026), under "The 17 requests"). One fresh, non-interactive run per request.
+- **"Right skill by itself":** the tool's log shows its own skill call, or a read of that skill's `SKILL.md`, without the skill being named. When a tool missed, the same request was run again starting with "Use the <skill> skill."
+- **Setup:** as in the [second round](#second-round-copilot-amp-grok-build-kiro). Antigravity, OpenCode and Kiro ran with the maintainer's real profile (Antigravity and OpenCode could also see the maintainer's other skills); the others used a temporary, otherwise empty profile. Each tool's own free plan or free model was used, except Amp (its sign-up credit) and Goose, Qwen Code and Gemini CLI (a free-tier Gemini API key, no billing). No money was paid; cost figures in some logs are the tools' own estimates, not charges.
+- **Unrelated request (control):** T3 from [Requests](#requests). Earlier rounds covered it for most tools; Codex and Goose got it in this round; for Qwen Code the free quota ran out first.
+- **Description change during the round:** the professional-email and resume-builder descriptions were changed on 17 December ([Description re-test](#description-re-test-17-december-2026)). Runs before that used the old wording.
+
+| Tool | Version | Model (free) | Right skill by itself | Followed the skill (yes / partly / no) | Most important slips |
+| --- | --- | --- | --- | --- | --- |
+| Antigravity CLI | 1.5.30 | default | 17 of 17 | 16 / 1 / 0 | Ohio appeal deadline stated from memory |
+| Amp | CLI build 0.0.1797422445 | default (sign-up credit) | 17 of 17 | 16 / 1 / 0 | Ohio appeal deadline stated from memory |
+| GitHub Copilot CLI | 1.0.128 | `auto` (Free plan) | 17 of 17 | 10 / 7 / 0 | invented details in some short tasks; some rules skipped |
+| Kiro CLI | 3.11.0 | `auto` (free plan) | 17 of 17 | 10 / 7 / 0 | wrong weekdays (2025 calendar used for 2026); invented details in the CV |
+| OpenAI Codex CLI | 0.167.0-alpha | default | 17 of 17 | 12 / 5 / 0 | [details](#codex-cli-17-skill-run-17-december-2026) |
+| OpenCode | 2.5.1 | `deepseek-v4.1-flash-free` | 15 of 17 (email and CV missed; both used when named) | 12 / 5 / 0 | Ohio deadline from memory; invented content in the email and the unnamed CV; German deposit cap turned around (said a rent above 2,100 € made the deposit illegal) |
+| Grok Build CLI | 2.0.21 | `grok-4.7` | 13 of 13 run (4 US skills hit the free usage limit, still limited on 17 Dec) | 12 / 1 / 0 | small style slips (email, CV) |
+| Cline CLI | 3.0.76 | `cline-free/nemotron-3.5-super-vl` | 9 of 17 (the other 8 used when named) | with the skill: 10 / 7 / 0; the 8 runs without it: 0 / 6 / 2 | without the skill it cited wrong Turkish and German law and invented facts |
+| Goose | 1.63.0 | free Gemini API key (mostly `gemini-3-flash-preview` and `gemini-3.5-flash-lite`) | 15 of 17 (Turkish petition and consumer complaint used when named); control: no skill ✅ | 5 / 12 / 0 | invented CV duties; invented meeting date and wrong weekdays; Ohio deadline from memory; rarely gave the "act by" date or the question list |
+| Qwen Code | 0.30.3 | free Gemini API key (mostly `gemini-3.5-flash-lite`) | 17 of 17 in the first run of each request, as our detection script reported then (the first-run log of turkey-tenant-letter was overwritten by a retry, which loaded no skill); control not run (free quota used up) | 4 / 6 / 0 of the 10 runs that finished | 7 first runs broke off with an API error (6 of those logs kept) ("Incomplete JSON segment") after loading the skill, also on a retry with other models; invented CV skills and a purchase date; wrong broadcast-fee rules ("2 months" for backdating; "no enforcement while pending", which is risky: an objection doesn't stop enforcement); "PTT" for the German post |
+| Gemini CLI | 0.74.0 | free Gemini API key | 14 of 15 run (email missed; 2 not run) | not graded | testing stopped by the maintainer's choice |
+
+In the README, Gemini CLI and Qwen Code stay 📄 Documented: their runs were unfinished or broke off, and neither got the unrelated-request check.
+
+**What it shows:**
+
+- **Picking the skill:** the tools' bigger default models (Antigravity, Amp, Copilot, Kiro, Codex, Grok Build) used the right skill every time. Small free models (OpenCode, Goose, Gemini CLI and above all Cline) sometimes wrote the answer without it, most often for short English tasks. Naming the skill worked in every logged named run (Cline 8 of 8, Goose 2 of 2, OpenCode 2 of 2).
+- **Following the skill:** no graded answer ignored a skill it had loaded (the 7 broken Qwen Code answers weren't graded). The most common misses were the "act by" date, the short question list and the "not legal advice" line.
+- **The skills help:** in Cline, the 8 answers written without the skill had wrong Turkish and German law and invented facts; with the skill named, the same requests got 4 full and 4 partial passes and no "no".
+- **Wrong facts stated with confidence:** some answers got a rule wrong (OpenCode's German deposit cap, Qwen Code's broadcast-fee rules) or the weekday of a date (Kiro, Goose). AI answers can be wrong; the skills tell users to check deadlines and rules, and these results show why.
+- **Still to fix in the skills:** four tools (Antigravity, Amp, OpenCode, Goose) stated Ohio's 21-day appeal period without showing a source, apparently from memory, which us-unemployment-appeal forbids (the number was right; Qwen Code did the same in a run that broke off; Codex looked it up); small models invented CV content although resume-builder forbids it. Both rules may need to be stronger or earlier in the skill. *Later (17 December):* both rules were strengthened and re-tested ([run log](2026-12-17-cv-and-deadline-rules.md)).
+- **Limits:** one run per request, one Windows computer, command-line versions only, AI grading. The free models change over time; Gemini's and Grok's free limits stopped some runs.
+
+## Description re-test (17 December 2026)
+
+In the rounds above, OpenCode and Cline sometimes wrote a short email or a first CV without loading the skill. The professional-email and resume-builder descriptions were rewritten to say "use it even for a short or simple one", and the email description now names the skills to use instead for complaints, Turkish petitions, country letters and meeting recaps. Only the descriptions changed, not the skill bodies.
+
+- **Tools and models:** OpenCode 2.5.1 with `opencode/deepseek-v4.1-flash-free`, Cline CLI 3.0.76 with `cline-free/nemotron-3.5-super-vl`. Each tool had all 17 skills installed. "Loaded" means the tool's own skill call for that skill appears in its JSON output.
+- **Requests (made-up names):** email: *"Can you help me write a short email to my manager asking to move our 1:1 from Thursday to Friday? My name is Alex Sample."* CV: a junior accountant CV for a 2025 graduate (Alex Sample). Controls: the formal-letter, us-tenant-letter, turkey-official-petition and meeting-notes requests from the 17-skill check.
+
+| Tool | Skill | Before | After |
+|---|---|---|---|
+| OpenCode | professional-email | 0 of 3 | 2 of 3 with the first new wording, 1 of 3 with the final one (routing line added) |
+| OpenCode | resume-builder | 3 of 3 | 6 of 6 |
+| Cline | professional-email | 0 of 3 | 0 of 3 |
+| Cline | resume-builder | 0 of 3 | 0 of 3 |
+
+**Controls (OpenCode, after, 2 runs each):** the complaint, US tenant, Turkish petition and meeting-notes requests loaded their own skill (7 of 8; one complaint run loaded no skill). None loaded professional-email.
+
+**What it means:** a small sample with free models, so read it as a hint, not a measured rate. For the email skill, 0 of 3 → 1 of 3 with the final wording is within chance: no clear improvement yet (the first wording did better, 2 of 3, but dropped the routing line). The CV skill, missed in the single third-round run, loaded in all 3 re-test runs before the change, so that miss looks like chance. The change didn't hurt the neighbouring skills; it did nothing for Cline, whose free model wrote the answer straight to a file without checking its skills. Naming the skill ("use the professional-email skill") still works in both tools. Not re-tested in the other tools.
 
 ## Answers (unedited)
 

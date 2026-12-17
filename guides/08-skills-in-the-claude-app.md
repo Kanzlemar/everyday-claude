@@ -38,7 +38,7 @@ On a **Team or Enterprise** plan, your organisation's admin controls this. If yo
 
 ## 3. Upload the skill
 
-1. Go to **Customize → Skills**.
+1. Go to **Customize → Skills**. (Menus move: in our test on 17 December 2026 the Turkish interface showed it under *Keşfet → Eklentileriniz → Ekle*, probably Discover → your plugins → Add in English.)
 2. Click the **+** button, then **+ Create skill**.
 3. Choose **Upload a skill** and select the ZIP file you downloaded.
 4. The skill appears in your list. Make sure its switch is **on**.
@@ -60,7 +60,7 @@ Claude notices the skill fits and follows it. Skills are available on all plans,
 | Problem | What to do |
 | --- | --- |
 | The upload fails | Upload the ZIP exactly as downloaded. Don't unzip it, rename it or put it inside another folder. |
-| I can't find Customize → Skills | Check step 2 first: skills only appear when file creation is on. Menu names sometimes change; the [official help page](https://support.claude.com/en/articles/12512180-using-skills-in-claude) always has the current steps. |
+| I can't find Customize → Skills | Check step 2 first: skills only appear when file creation is on. Menu names sometimes change (in our December 2026 test the Turkish interface showed *Keşfet → Eklentileriniz → Ekle*, see step 1); the [official help page](https://support.claude.com/en/articles/12512180-using-skills-in-claude) always has the current steps. |
 | Claude doesn't seem to use the skill | Check the skill's switch is on, then start a new chat. You can also say "use the formal-letter skill". |
 
 > Privacy: skills only tell Claude *how* to do a job. They don't send your data anywhere. Still, avoid pasting things like passwords, card numbers or ID numbers into any chat. See the [privacy guide](09-privacy.md).

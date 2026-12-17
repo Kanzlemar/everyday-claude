@@ -56,7 +56,7 @@ Or install all skills in this repo at once:
 /plugin install everyday-skills@everyday-skills
 ```
 
-**In the Claude app (claude.ai or desktop):** Upload the skill as a ZIP file in **Customize → Skills**. The skills in this repo come as ready-made ZIPs: see [Using these skills in the Claude app](08-skills-in-the-claude-app.md).
+**In the Claude app (claude.ai or desktop):** Upload the skill as a ZIP file in **Customize → Skills** (menu names change; in our December 2026 test the Turkish interface showed it under *Keşfet → Eklentileriniz → Ekle*). The skills in this repo come as ready-made ZIPs: see [Using these skills in the Claude app](08-skills-in-the-claude-app.md).
 
 ## Share your skill
 

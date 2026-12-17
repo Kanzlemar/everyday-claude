@@ -38,7 +38,7 @@ Skill'ler, Claude'un dosya oluşturup düzenlemesine izin veren bir özelliğe i
 
 ## 3. Skill'i yükle
 
-1. **Customize → Skills** bölümüne git.
+1. **Customize → Skills** (Özelleştir → Beceriler) bölümüne git. (Menüler değişebiliyor: 17 Aralık 2026'daki testimizde Türkçe arayüzde **Keşfet → Eklentileriniz → Ekle** altındaydı.)
 2. **+** düğmesine, sonra **+ Create skill**'e tıkla.
 3. **Upload a skill**'i seç ve indirdiğin ZIP dosyasını seç.
 4. Skill listende görünür. Düğmesinin **açık** olduğundan emin ol.
@@ -53,14 +53,14 @@ Skill'in adını söylemene gerek yok. Normal şekilde, Türkçe iste:
 - "Ev sahibim kombiyi tamir etmiyor, yazılı bildirim yazalım." → **formal-letter**
 - "Bu sözleşmede aleyhime bir şey var mı?" → **plain-language**
 
-Skill'ler ücretsiz plan dahil bütün planlarda var.
+Anthropic'in yardım sayfasına göre skill'ler ücretsiz plan dahil bütün planlarda var (kendi testimiz Pro planla yapıldı).
 
 ## Sorun çıkarsa
 
 | Sorun | Ne yapmalı |
 | --- | --- |
 | Yükleme başarısız | ZIP'i indirdiğin gibi yükle. Açma, adını değiştirme, başka klasöre koyma. |
-| Customize → Skills yok | Önce 2. adımı kontrol et: dosya oluşturma kapalıysa skill'ler görünmez. Menü adları değişebilir; güncel adımlar [resmi yardım sayfasında](https://support.claude.com/en/articles/12512180-using-skills-in-claude). |
+| Customize → Skills yok | Önce 2. adımı kontrol et: dosya oluşturma kapalıysa skill'ler görünmez. Menü adları değişebilir (Aralık 2026 testimizde Türkçe arayüzde **Keşfet → Eklentileriniz → Ekle** altındaydı); güncel adımlar [resmi yardım sayfasında](https://support.claude.com/en/articles/12512180-using-skills-in-claude). |
 | Claude skill'i kullanmıyor gibi | Skill'in düğmesi açık mı bak, sonra yeni sohbet başlat. "dilekçe skill'ini kullan" da diyebilirsin. |
 
 > Gizlilik: Skill'ler Claude'a sadece bir işi *nasıl* yapacağını anlatır, verini hiçbir yere göndermez. Yine de hiçbir sohbete şifre, kart numarası ya da T.C. kimlik numarası yapıştırma. Bkz. [gizlilik rehberi](09-gizlilik.md).
